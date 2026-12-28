@@ -144,6 +144,8 @@ export function toGPL(name: string, colors: string[]): string;
 export function toHexFile(colors: string[]): string;
 export function toPaletteJSON(name: string, colors: string[]): string;
 export function extractPalette(image: RGBAImage, count?: number, opts?: { maxSamples?: number; alphaThreshold?: number }): string[];
+/** One palette for several images of the same size, e.g. frames sampled from a video. */
+export function extractSharedPalette(images: RGBAImage[], count?: number, opts?: { maxSamples?: number; alphaThreshold?: number }): string[];
 export function fetchLospec(slugOrUrl: string, opts?: { fetch?: typeof fetch }): Promise<{ name: string; author: string; colors: string[]; slug: string }>;
 export function lospecSlug(input: string): string;
 
