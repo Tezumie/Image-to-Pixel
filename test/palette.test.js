@@ -24,6 +24,13 @@ test('parses .hex, Paint.NET .txt, JASC .pal, JSON and loose text', () => {
   assert.deepEqual(parsePalette('Colours: #ff8800, #0088ff and #ff8800.').colors, ['#ff8800', '#0088ff']);
   assert.throws(() => parsePalette('nothing here'), /No colours/);
 });
+test('reads every colour of a line', () => {
+  assert.deepEqual(parsePalette('#0d2b45, #203c56, #544e68').colors, ['#0d2b45', '#203c56', '#544e68']);
+  assert.deepEqual(parsePalette('0d2b45 203c56\n544e68 8d697a').colors, ['#0d2b45', '#203c56', '#544e68', '#8d697a']);
+  assert.deepEqual(parsePalette('#fff,#000,#f00', 'p.hex').colors, ['#ffffff', '#000000', '#ff0000']);
+  // names after a colour are not colours
+  assert.deepEqual(parsePalette('#ff0000 red\n#0000ff facade 128\nFF00FF00 green', 'p.txt').colors, ['#ff0000', '#0000ff', '#00ff00']);
+});
 test('writers round-trip through the parser', () => {
   const colors = ['#000000', '#ff0000', '#00ff00', '#0000ff'];
   assert.deepEqual(parsePalette(toGPL('Four', colors), 'f.gpl'), { name: 'Four', colors });
